@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استاد مهیار | آتلیه نقاشی و آموزش هنر</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-2:#141414;
+    --white:#fafafa;
+    --cream:#f4ecdc;
+    --cream-2:#e9dfc9;
+    --gold:#c9a24b;
+    --gold-light:#e6cd8c;
+    --gold-dark:#9c7a2e;
+    --gray:#8a8578;
+    --font:'Vazirmatn',Tahoma,sans-serif;
+    --trans:all .5s cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);background:var(--cream);color:var(--black);
+    overflow-x:hidden;line-height:1.9;cursor:none;
+  }
+  a,button,input,textarea,select{cursor:none}
+  img{display:block;max-width:100%}
+  ul{list-style:none}
+  a{text-decoration:none;color:inherit}
+  ::selection{background:var(--gold);color:#fff}
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:var(--black)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--gold-dark));border-radius:10px}
+
+  /* ===== Cursor ===== */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+    border-radius:50%;transform:translate(-50%,-50%);
+    transition:width .3s,height .3s,background .3s,border-color .3s;
+  }
+  .cursor-dot{width:8px;height:8px;background:var(--gold)}
+  .cursor-ring{
+    width:40px;height:40px;border:1.5px solid rgba(201,162,75,.6);
+    transition:transform .15s ease-out,width .3s,height .3s,border-color .3s;
+  }
+  body.hovering .cursor-ring{width:64px;height:64px;border-color:var(--gold);background:rgba(201,162,75,.1)}
+  body.hovering .cursor-dot{width:0;height:0}
+  @media(hover:none),(max-width:820px){
+    body{cursor:auto}
+    a,button,input,textarea,select{cursor:auto}
+    .cursor-dot,.cursor-ring{display:none}
+  }
+
+  /* ===== Preloader ===== */
+  .preloader{
+    position:fixed;inset:0;z-index:10000;background:var(--black);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:30px;transition:opacity .9s ease,visibility .9s ease;
+  }
+  .preloader.done{opacity:0;visibility:hidden}
+  .pre-logo{font-size:3rem;font-weight:800;color:#fff;letter-spacing:6px}
+  .pre-logo span{color:var(--gold)}
+  .pre-bar{width:220px;height:2px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+  .pre-bar::after{
+    content:"";display:block;height:100%;width:40%;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    animation:preSlide 1.2s infinite;
+  }
+  @keyframes preSlide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+  /* ===== Progress bar ===== */
+  .progress-bar{
+    position:fixed;top:0;right:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));
+    z-index:2000;transition:width .1s linear;
+    box-shadow:0 0 12px var(--gold);
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;right:0;left:0;z-index:1000;
+    padding:22px 6vw;display:flex;align-items:center;justify-content:space-between;
+    transition:var(--trans);
+  }
+  header.scrolled{
+    background:rgba(10,10,10,.9);backdrop-filter:blur(20px);
+    padding:13px 6vw;border-bottom:1px solid rgba(201,162,75,.3);
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .logo{
+    font-size:1.55rem;font-weight:800;letter-spacing:3px;color:#fff;
+    display:flex;align-items:center;gap:12px;transition:var(--trans);
+  }
+  .logo span{color:var(--gold)}
+  .logo-mark{
+    width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--gold);display:grid;place-items:center;
+    font-size:1rem;color:var(--gold);position:relative;
+    animation:spinSlow 12s linear infinite;
+  }
+  .logo-mark::after{
+    content:"";position:absolute;inset:5px;border-radius:50%;
+    border:1px dashed rgba(201,162,75,.6);
+  }
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+
+  nav ul{display:flex;gap:32px;align-items:center}
+  nav a{
+    font-size:.92rem;font-weight:500;position:relative;color:#ece7db;
+    transition:var(--trans);padding:4px 0;
+  }
+  nav a::after{
+    content:"";position:absolute;bottom:-2px;right:0;width:0;height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:var(--trans);
+  }
+  nav a:hover{color:var(--gold-light)}
+  nav a:hover::after{width:100%}
+  .nav-cta{
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#fff!important;padding:11px 26px!important;border-radius:50px;
+    font-weight:700!important;box-shadow:0 8px 24px rgba(201,162,75,.35);
+    transition:var(--trans);
+  }
+  .nav-cta:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(201,162,75,.5)}
+  .nav-cta::after{display:none}
+
+  .menu-toggle{display:none;flex-direction:column;gap:6px;z-index:1100}
+  .menu-toggle span{width:28px;height:2px;background:#fff;transition:var(--trans);border-radius:2px}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    justify-content:center;text-align:center;overflow:hidden;background:var(--black);
+  }
+  .hero-bg{
+    position:absolute;inset:-5%;z-index:0;
+    background:url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=2200&auto=format&fit=crop') center/cover no-repeat;
+    filter:brightness(.45) saturate(1.1);will-change:transform;
+  }
+  .hero-vignette{
+    position:absolute;inset:0;z-index:1;
+    background:radial-gradient(circle at 50% 45%,transparent 20%,rgba(0,0,0,.85) 100%);
+  }
+  .particles{position:absolute;inset:0;z-index:2;overflow:hidden}
+  .particle{
+    position:absolute;border-radius:50%;background:var(--gold-light);
+    opacity:.5;animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    from{transform:translateY(110vh) scale(0);opacity:0}
+    10%{opacity:.6}90%{opacity:.6}
+    to{transform:translateY(-20vh) scale(1);opacity:0}
+  }
+  .hero-content{position:relative;z-index:3;padding:0 6vw;max-width:1000px;color:#fff}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;
+    font-size:.9rem;letter-spacing:8px;color:var(--gold-light);
+    margin-bottom:28px;font-weight:500;
+  }
+  .hero .eyebrow::before,.hero .eyebrow::after{content:"";width:40px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(2.4rem,6.5vw,5.4rem);font-weight:900;line-height:1.18;margin-bottom:26px}
+  .hero h1 .gold{
+    background:linear-gradient(120deg,var(--gold-light),var(--gold),var(--gold-dark));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .type-wrap{font-size:clamp(1rem,2.2vw,1.35rem);color:#d8d2c4;min-height:2.4em;font-weight:300;margin-bottom:44px}
+  .type-wrap .caret{
+    display:inline-block;width:2px;height:1.1em;background:var(--gold);
+    vertical-align:middle;margin-right:4px;animation:blink .8s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:16px 42px;
+    border-radius:50px;font-family:var(--font);font-size:1rem;font-weight:700;
+    transition:var(--trans);border:2px solid transparent;position:relative;overflow:hidden;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;
+    box-shadow:0 12px 32px rgba(201,162,75,.4);
+  }
+  .btn-primary:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(201,162,75,.55)}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold-light);transform:translateY(-4px)}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+    color:var(--gold-light);font-size:.78rem;letter-spacing:3px;text-align:center;
+    animation:bounce 2.2s infinite;
+  }
+  .scroll-hint::after{content:"↓";display:block;font-size:1.3rem;margin-top:6px}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,12px)}}
+
+  /* ===== Section base ===== */
+  section{padding:130px 6vw;position:relative}
+  .section-head{text-align:center;margin-bottom:70px}
+  .section-head .tag{
+    display:inline-block;font-size:.82rem;letter-spacing:6px;color:var(--gold-dark);
+    font-weight:700;margin-bottom:16px;position:relative;padding:0 36px;
+  }
+  .section-head .tag::before,.section-head .tag::after{
+    content:"";position:absolute;top:50%;width:24px;height:1px;background:var(--gold);
+  }
+  .section-head .tag::before{right:0}
+  .section-head .tag::after{left:0}
+  .section-head h2{font-size:clamp(1.9rem,4vw,3.1rem);font-weight:900;line-height:1.3;margin-bottom:18px}
+  .section-head p{color:var(--gray);max-width:640px;margin:0 auto;font-weight:300}
+
+  .reveal{opacity:0;transform:translateY(60px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+  /* ===== About ===== */
+  .about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1250px;margin:0 auto}
+  .about-img{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.22)}
+  .about-img img{width:100%;height:620px;object-fit:cover;transition:transform 1.6s ease}
+  .about-img:hover img{transform:scale(1.07)}
+  .about-img::before{
+    content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.5);
+    z-index:2;pointer-events:none;border-radius:4px;
+  }
+  .about-img .frame{position:absolute;bottom:-22px;right:-22px;width:170px;height:170px;border:3px solid var(--gold);z-index:-1;border-radius:4px}
+  .badge-float{
+    position:absolute;top:24px;left:24px;z-index:3;
+    background:rgba(10,10,10,.85);backdrop-filter:blur(10px);
+    color:var(--gold-light);padding:10px 20px;border-radius:50px;
+    font-size:.8rem;letter-spacing:2px;font-weight:600;
+    border:1px solid rgba(201,162,75,.4);
+    display:flex;align-items:center;gap:8px;
+  }
+  .badge-float .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--gold);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,.7)}50%{box-shadow:0 0 0 10px rgba(201,162,75,0)}}
+
+  .about-text .tag{display:inline-block;font-size:.82rem;letter-spacing:5px;color:var(--gold-dark);font-weight:700;margin-bottom:18px}
+  .about-text h2{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:900;line-height:1.3;margin-bottom:26px}
+  .about-text h2 span{color:var(--gold-dark)}
+  .about-text p{color:#4a463e;margin-bottom:20px;font-weight:300}
+  .about-stats{display:flex;gap:44px;margin:36px 0;flex-wrap:wrap}
+  .stat h3{font-size:2.6rem;font-weight:900;color:var(--gold-dark);line-height:1;margin-bottom:6px}
+  .stat p{font-size:.9rem;color:var(--gray);margin:0}
+  .signature{
+    font-size:1.6rem;color:var(--gold-dark);margin-top:10px;font-style:italic;
+    border-top:1px solid var(--cream-2);padding-top:22px;
+  }
+
+  /* ===== Courses ===== */
+  .courses{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%)}
+  .courses-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:32px;max-width:1300px;margin:0 auto;
+  }
+  .course-card{
+    background:var(--white);border-radius:14px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.08);transition:var(--trans);
+    position:relative;border:1px solid rgba(201,162,75,.12);
+  }
+  .course-card:hover{transform:translateY(-12px);box-shadow:0 30px 70px rgba(0,0,0,.18);border-color:var(--gold)}
+  .course-img{position:relative;height:230px;overflow:hidden}
+  .course-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .course-card:hover .course-img img{transform:scale(1.1)}
+  .course-level{
+    position:absolute;top:16px;right:16px;background:rgba(10,10,10,.85);
+    color:var(--gold-light);font-size:.72rem;letter-spacing:2px;font-weight:700;
+    padding:6px 14px;border-radius:50px;backdrop-filter:blur(8px);
+  }
+  .course-body{padding:28px 26px 30px}
+  .course-body h3{font-size:1.3rem;font-weight:800;margin-bottom:12px}
+  .course-body p{font-size:.9rem;color:var(--gray);margin-bottom:18px;font-weight:300;line-height:1.8}
+  .course-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:18px;border-top:1px solid var(--cream-2);margin-bottom:18px;
+  }
+  .course-meta .price{font-size:1.15rem;font-weight:800;color:var(--gold-dark)}
+  .course-meta .duration{font-size:.82rem;color:var(--gray);display:flex;align-items:center;gap:6px}
+  .course-btn{
+    width:100%;padding:13px;border-radius:8px;border:none;
+    background:var(--black);color:#fff;font-family:var(--font);font-size:.95rem;
+    font-weight:700;transition:var(--trans);
+  }
+  .course-btn:hover{background:linear-gradient(135deg,var(--gold),var(--gold-dark));transform:translateY(-2px)}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--cream)}
+  .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:60px}
+  .filter-btn{
+    padding:10px 28px;border-radius:50px;background:transparent;
+    border:1px solid rgba(10,10,10,.15);font-family:var(--font);
+    font-size:.9rem;font-weight:600;transition:var(--trans);color:var(--black);
+  }
+  .filter-btn:hover{border-color:var(--gold);color:var(--gold-dark)}
+  .filter-btn.active{
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;
+    border-color:transparent;box-shadow:0 10px 28px rgba(201,162,75,.4);
+  }
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:28px;max-width:1350px;margin:0 auto;
+  }
+  .art-card{
+    position:relative;border-radius:8px;overflow:hidden;background:#000;
+    box-shadow:0 10px 34px rgba(0,0,0,.1);transition:var(--trans);
+    aspect-ratio:4/5;animation:cardIn .7s ease backwards;
+  }
+  @keyframes cardIn{from{opacity:0;transform:scale(.9) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .art-card:hover{transform:translateY(-10px);box-shadow:0 30px 64px rgba(0,0,0,.25)}
+  .art-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+  .art-card:hover img{transform:scale(1.14)}
+  .art-card .overlay{
+    position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.94));
+    opacity:0;transition:var(--trans);display:flex;flex-direction:column;
+    justify-content:flex-end;padding:30px;color:#fff;
+  }
+  .art-card:hover .overlay{opacity:1}
+  .overlay .cat{font-size:.72rem;letter-spacing:3px;color:var(--gold-light);margin-bottom:8px;font-weight:700}
+  .overlay h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+  .overlay .zoom{
+    position:absolute;top:24px;left:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--gold);display:grid;place-items:center;font-size:1.4rem;color:#fff;
+    transform:scale(0) rotate(-90deg);transition:var(--trans);
+  }
+  .art-card:hover .zoom{transform:scale(1) rotate(0)}
+  .art-card.hide{display:none}
+
+  /* ===== Exhibitions ===== */
+  .exhibitions{background:var(--black);color:#ece7db;position:relative;overflow:hidden}
+  .exhibitions::before{
+    content:"";position:absolute;top:-100px;left:-100px;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(201,162,75,.18),transparent 70%);border-radius:50%;
+  }
+  .exhibitions .section-head h2{color:#fff}
+  .exhibitions .section-head p{color:#a9a396}
+  .exhibitions .section-head .tag{color:var(--gold-light)}
+  .timeline{max-width:900px;margin:0 auto;position:relative}
+  .timeline::before{
+    content:"";position:absolute;top:0;bottom:0;right:20px;width:2px;
+    background:linear-gradient(180deg,transparent,var(--gold),transparent);
+  }
+  .tl-item{position:relative;padding:0 70px 48px 0;animation:tlIn .8s ease backwards}
+  @keyframes tlIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+  .tl-item::before{
+    content:"";position:absolute;top:6px;right:12px;width:18px;height:18px;border-radius:50%;
+    background:var(--black);border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.15);
+  }
+  .tl-item .year{display:inline-block;font-size:.78rem;letter-spacing:3px;color:var(--gold-light);font-weight:700;margin-bottom:6px}
+  .tl-item h3{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px}
+  .tl-item p{color:#a9a396;font-weight:300;font-size:.92rem}
+
+  /* =====================================================
+     TESTIMONIALS — DARK LUXE STYLE
+     ===================================================== */
+  .testimonials{
+    position:relative;
+    background:
+      radial-gradient(circle at 20% 0%, #1a160f 0%, transparent 40%),
+      radial-gradient(circle at 80% 100%, #1a160f 0%, transparent 45%),
+      #0a0a0a;
+    color:#f2ebdd;overflow:hidden;padding:130px 6vw;
+  }
+  .testi-bg-glow{
+    position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:800px;height:800px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,75,.18),transparent 60%);
+    filter:blur(40px);pointer-events:none;
+  }
+  .testi-pattern{
+    position:absolute;inset:0;pointer-events:none;opacity:.04;
+    background-image:
+      linear-gradient(rgba(201,162,75,.6) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,162,75,.6) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%);
+  }
+  .testimonials .section-head{position:relative;z-index:1}
+  .testimonials .section-head h2{color:#fff}
+  .testimonials .section-head p{color:#a9a396}
+  .testimonials .section-head .tag{color:var(--gold-light)}
+
+  .testi-masonry{
+    position:relative;z-index:1;max-width:1250px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(12,1fr);gap:26px;
+  }
+  .testi-masonry > *{grid-column:span 4}
+  .testi-masonry > .featured{grid-column:span 6;grid-row:span 2}
+  .testi-masonry > .d1{grid-column:span 6}
+  .testi-masonry > .d2{grid-column:span 6}
+  .testi-masonry > .d3{grid-column:span 12}
+
+  .testi-luxe{
+    position:relative;
+    background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid rgba(201,162,75,.22);border-radius:20px;
+    padding:34px 30px;overflow:hidden;
+    transition:all .55s cubic-bezier(.22,.61,.36,1);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .testi-luxe::before{
+    content:"";position:absolute;inset:0;border-radius:20px;padding:1px;
+    background:linear-gradient(135deg,rgba(201,162,75,.6),transparent 40%,transparent 60%,rgba(201,162,75,.5));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    pointer-events:none;opacity:.6;transition:opacity .5s;
+  }
+  .testi-luxe:hover{
+    transform:translateY(-8px);
+    border-color:rgba(201,162,75,.5);
+    box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgba(201,162,75,.15);
+  }
+  .testi-luxe:hover::before{opacity:1}
+
+  .luxe-shine{
+    position:absolute;top:0;left:-100%;width:60%;height:100%;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);
+    transform:skewX(-20deg);transition:left 0s;pointer-events:none;
+  }
+  .testi-luxe:hover .luxe-shine{left:130%;transition:left 1.1s ease}
+
+  .testi-luxe.featured{
+    background:
+      radial-gradient(circle at 100% 0%,rgba(201,162,75,.22),transparent 55%),
+      linear-gradient(150deg,rgba(201,162,75,.14),rgba(255,255,255,.02));
+    border-color:rgba(201,162,75,.45);
+    padding:44px 38px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .testi-luxe.featured::after{
+    content:"";position:absolute;top:-1px;right:-1px;width:120px;height:120px;
+    background:radial-gradient(circle,rgba(201,162,75,.4),transparent 70%);
+    border-radius:50%;pointer-events:none;
+  }
+
+  .luxe-crown{
+    position:absolute;top:22px;left:22px;width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#0a0a0a;font-size:1.15rem;display:grid;place-items:center;
+    box-shadow:0 0 0 4px rgba(201,162,75,.15),0 0 30px rgba(201,162,75,.6);
+    animation:crownPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes crownPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 4px rgba(201,162,75,.15),0 0 30px rgba(201,162,75,.6)}
+    50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(201,162,75,.08),0 0 50px rgba(201,162,75,.9)}
+  }
+
+  .luxe-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .luxe-avatar{
+    width:56px;height:56px;flex-shrink:0;border-radius:16px;
+    background:linear-gradient(135deg,#1f1b12,#0a0a0a);
+    display:grid;place-items:center;
+    font-weight:800;font-size:1.3rem;color:var(--gold-light);
+    border:1px solid rgba(201,162,75,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    transform:rotate(-4deg);transition:transform .4s ease;
+  }
+  .testi-luxe:hover .luxe-avatar{transform:rotate(0) scale(1.05)}
+  .featured .luxe-avatar{
+    width:72px;height:72px;border-radius:20px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    color:#0a0a0a;font-size:1.7rem;
+    box-shadow:0 10px 30px rgba(201,162,75,.45);
+  }
+
+  .luxe-meta{display:flex;flex-direction:column;gap:3px}
+  .luxe-name{font-weight:800;font-size:1.08rem;color:#fff}
+  .featured .luxe-name{font-size:1.25rem}
+  .luxe-role{font-size:.8rem;color:#9a927f;letter-spacing:.3px}
+
+  .luxe-text{
+    color:#cfc8b8;font-weight:300;font-size:.96rem;line-height:2;
+    margin-bottom:24px;position:relative;padding-right:18px;flex:1;
+  }
+  .luxe-text::before{
+    content:"";position:absolute;top:6px;bottom:6px;right:0;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,var(--gold),transparent);opacity:.5;
+  }
+  .featured .luxe-text{font-size:1.05rem;color:#e2dccd;line-height:2.1}
+
+  .luxe-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:20px;border-top:1px solid rgba(201,162,75,.15);
+    gap:12px;flex-wrap:wrap;
+  }
+  .luxe-stars{color:var(--gold);letter-spacing:3px;font-size:.9rem;text-shadow:0 0 12px rgba(201,162,75,.5)}
+  .luxe-tag{
+    font-size:.72rem;font-weight:700;letter-spacing:2px;
+    color:#0a0a0a;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    padding:5px 14px;border-radius:50px;box-shadow:0 6px 18px rgba(201,162,75,.4);
+  }
+
+  /* ===== Enroll ===== */
+  .enroll{background:linear-gradient(135deg,var(--black) 0%,var(--black-2) 100%);color:#ece7db;position:relative;overflow:hidden}
+  .enroll::before{
+    content:"";position:absolute;bottom:-150px;right:-150px;width:500px;height:500px;
+    background:radial-gradient(circle,rgba(201,162,75,.22),transparent 70%);border-radius:50%;
+  }
+  .enroll .section-head h2{color:#fff}
+  .enroll .section-head p{color:#a9a396}
+  .enroll .section-head .tag{color:var(--gold-light)}
+  .enroll-wrap{
+    max-width:1000px;margin:0 auto;background:rgba(255,255,255,.04);
+    border:1px solid rgba(201,162,75,.25);border-radius:18px;padding:52px;
+    backdrop-filter:blur(10px);position:relative;z-index:1;
+  }
+  .enroll-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .enroll .form-group{margin-bottom:0}
+  .enroll .form-group.full{grid-column:1/-1}
+  .enroll label{display:block;font-size:.86rem;font-weight:600;margin-bottom:8px;color:#d8d2c4}
+  .enroll input,.enroll select,.enroll textarea{
+    width:100%;padding:14px 18px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+    font-family:var(--font);font-size:.95rem;color:#fff;transition:var(--trans);
+  }
+  .enroll select option{background:var(--black);color:#fff}
+  .enroll textarea{resize:vertical;min-height:110px}
+  .enroll input:focus,.enroll select:focus,.enroll textarea:focus{
+    outline:none;border-color:var(--gold);background:rgba(255,255,255,.1);
+    box-shadow:0 0 0 3px rgba(201,162,75,.2);
+  }
+  .enroll input::placeholder,.enroll textarea::placeholder{color:#7d786c}
+  .enroll .btn{width:100%;justify-content:center;margin-top:26px}
+  .enroll-note{font-size:.82rem;color:#8a8578;text-align:center;margin-top:16px}
+  .form-success{display:none;text-align:center;padding:30px 10px}
+  .form-success.show{display:block;animation:cardIn .6s ease}
+  .form-success .check{
+    width:80px;height:80px;border-radius:50%;margin:0 auto 20px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+    display:grid;place-items:center;font-size:2.2rem;color:#fff;
+    box-shadow:0 0 0 10px rgba(201,162,75,.15);
+  }
+  .form-success h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+  .form-success p{color:#a9a396;font-weight:300}
+
+  /* ===== Footer ===== */
+  footer{background:#060606;color:#b9b3a5;padding:70px 6vw 30px;text-align:center;border-top:1px solid rgba(201,162,75,.2)}
+  .footer-logo{font-size:1.9rem;font-weight:800;color:#fff;margin-bottom:18px}
+  .footer-logo span{color:var(--gold)}
+  footer p.desc{max-width:500px;margin:0 auto 32px;font-weight:300;font-size:.95rem}
+  .socials{display:flex;justify-content:center;gap:16px;margin-bottom:40px}
+  .socials a{
+    width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,162,75,.4);
+    display:grid;place-items:center;color:var(--gold-light);font-size:1.15rem;transition:var(--trans);
+  }
+  .socials a:hover{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border-color:transparent;transform:translateY(-5px) rotate(8deg)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:26px;font-size:.85rem;color:#7d786c}
+
+  /* ===== Back to top ===== */
+  .to-top{
+    position:fixed;bottom:30px;left:30px;width:54px;height:54px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;
+    border:none;font-size:1.3rem;z-index:900;transition:var(--trans);
+    opacity:0;visibility:hidden;transform:translateY(20px);box-shadow:0 12px 30px rgba(201,162,75,.4);
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+  .to-top:hover{transform:translateY(-4px) scale(1.06)}
+
+  /* ===== Lightbox ===== */
+  .lightbox{
+    position:fixed;inset:0;z-index:3000;background:rgba(5,5,5,.97);
+    backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;
+    padding:5vw;opacity:0;visibility:hidden;transition:var(--trans);
+  }
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox-inner{max-width:1000px;width:100%;text-align:center;transform:scale(.92);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+  .lightbox.open .lightbox-inner{transform:scale(1)}
+  .lightbox img{max-height:76vh;width:auto;max-width:100%;margin:0 auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .lightbox-caption{color:#fff;margin-top:22px}
+  .lightbox-caption .cat{color:var(--gold-light);font-size:.76rem;letter-spacing:3px;font-weight:700;margin-bottom:6px}
+  .lightbox-caption h3{font-size:1.4rem;font-weight:800}
+  .lightbox-close{
+    position:absolute;top:28px;left:32px;width:50px;height:50px;border-radius:50%;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;
+    font-size:1.4rem;display:grid;place-items:center;transition:var(--trans);
+  }
+  .lightbox-close:hover{background:var(--gold);border-color:var(--gold);transform:rotate(90deg)}
+
+  /* ===== Responsive ===== */
+  @media(max-width:1024px){
+    .testi-masonry > .featured{grid-column:span 12;grid-row:auto}
+    .testi-masonry > .d1,
+    .testi-masonry > .d2{grid-column:span 6}
+    .testi-masonry > .d3{grid-column:span 12}
+  }
+  @media(max-width:960px){
+    .about-grid{grid-template-columns:1fr;gap:50px}
+    .about-img img{height:480px}
+    .about-img .frame{display:none}
+    .enroll-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:820px){
+    .menu-toggle{display:flex}
+    nav{
+      position:fixed;top:0;right:0;bottom:0;width:min(80vw,330px);background:var(--black-2);
+      padding:110px 40px 40px;transform:translateX(100%);
+      transition:transform .5s cubic-bezier(.22,.61,.36,1);
+      box-shadow:-20px 0 60px rgba(0,0,0,.5);border-right:1px solid rgba(201,162,75,.2);
+    }
+    nav.open{transform:translateX(0)}
+    nav ul{flex-direction:column;gap:0;align-items:flex-start}
+    nav li{width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+    nav a{display:block;padding:18px 0;font-size:1.05rem}
+    .nav-cta{margin-top:20px;text-align:center;display:block;border-bottom:none!important}
+    .menu-toggle.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+    .menu-toggle.active span:nth-child(2){opacity:0}
+    .menu-toggle.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  }
+  @media(max-width:700px){
+    .testi-masonry{gap:20px}
+    .testi-masonry > *,
+    .testi-masonry > .d1,
+    .testi-masonry > .d2{grid-column:span 12}
+    .testi-luxe{padding:28px 24px}
+    .testi-luxe.featured{padding:34px 26px}
+  }
+  @media(max-width:600px){
+    section{padding:80px 6vw}
+    .testimonials{padding:80px 6vw}
+    .hero-btns .btn{width:100%;justify-content:center}
+    .about-stats{gap:26px}
+    .enroll-wrap{padding:30px 22px}
+    .gallery-grid{grid-template-columns:1fr;gap:22px}
+    .filters{gap:8px}
+    .filter-btn{padding:8px 18px;font-size:.82rem}
+    .timeline::before{right:10px}
+    .tl-item{padding-right:44px}
+    .tl-item::before{right:2px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Preloader ===== -->
+<div class="preloader" id="preloader">
+  <div class="pre-logo">مهیار<span>.</span></div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- ===== Cursor ===== -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===== Progress ===== -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ===== Header ===== -->
+<header id="header">
+  <a href="#" class="logo"><div class="logo-mark">م</div>مهیار<span>.</span></a>
+  <nav id="nav">
+    <ul>
+      <li><a href="#home">خانه</a></li>
+      <li><a href="#about">استاد مهیار</a></li>
+      <li><a href="#courses">دوره‌ها</a></li>
+      <li><a href="#gallery">گالری</a></li>
+      <li><a href="#exhibitions">نمایشگاه‌ها</a></li>
+      <li><a href="#enroll" class="nav-cta">ثبت‌نام هنرجو</a></li>
+    </ul>
+  </nav>
+  <div class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-vignette"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="eyebrow">آتلیه استاد مهیار</div>
+    <h1>هنر، روایتی از <span class="gold">روح</span> است</h1>
+    <div class="type-wrap"><span id="typeText"></span><span class="caret"></span></div>
+    <div class="hero-btns">
+      <a href="#gallery" class="btn btn-primary">مشاهده گالری ←</a>
+      <a href="#enroll" class="btn btn-outline">ثبت‌نام هنرجو</a>
+    </div>
+  </div>
+  <div class="scroll-hint">اسکرول کنید</div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200&auto=format&fit=crop" alt="استاد مهیار در آتلیه">
+      <div class="badge-float"><span class="dot"></span> استاد مهیار</div>
+      <div class="frame"></div>
+    </div>
+    <div class="about-text reveal d1">
+      <div class="tag">درباره استاد</div>
+      <h2>من <span>استاد مهیار</span> هستم؛<br>راوی سکوت رنگ‌ها</h2>
+      <p>
+        بیش از ۱۵ سال است که در آتلیه شخصی‌ام، رنگ، نور و احساس را روی بوم می‌نشانم.
+        سبک من تلفیقی از مینیمالیسم مدرن و رئالیسم احساسی است؛ با تمرکز بر پرتره،
+        منظره و ترکیب‌بندی‌های انتزاعی که هر کدام داستانی برای گفتن دارند.
+      </p>
+      <p>
+        در کنار خلق آثار، افتخار آموزش بیش از ۲۰۰ هنرجوی مستعد را داشته‌ام که
+        امروز هر کدام در دنیای هنر می‌درخشند. رسالت من انتقال حس و تکنیک به نسل
+        جدید هنرمندان است.
+      </p>
+      <div class="about-stats">
+        <div class="stat"><h3 class="counter" data-target="150">۰</h3><p>اثر خلق‌شده</p></div>
+        <div class="stat"><h3 class="counter" data-target="15">۰</h3><p>سال تجربه</p></div>
+        <div class="stat"><h3 class="counter" data-target="200">۰</h3><p>هنرجوی موفق</p></div>
+      </div>
+      <div class="signature">— استاد مهیار</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Courses ===== -->
+<section class="courses" id="courses">
+  <div class="section-head reveal">
+    <div class="tag">آموزش هنر</div>
+    <h2>دوره‌های آموزشی استاد مهیار</h2>
+    <p>از مبتدی تا حرفه‌ای؛ مسیر یادگیری نقاشی را با استاد مهیار طی کنید.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <div class="course-img">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=900&auto=format&fit=crop" alt="دوره رنگ روغن">
+        <span class="course-level">مقدماتی</span>
+      </div>
+      <div class="course-body">
+        <h3>نقاشی رنگ روغن</h3>
+        <p>آشنایی با رنگ‌ها، قلم‌مو، بوم و تکنیک‌های پایه رنگ روغن؛ از صفر تا خلق اولین اثر.</p>
+        <div class="course-meta">
+          <span class="price">۴٫۵ میلیون تومان</span>
+          <span class="duration">⏱ ۱۲ جلسه</span>
+        </div>
+        <button class="course-btn" data-course="نقاشی رنگ روغن">ثبت‌نام در دوره</button>
+      </div>
+    </div>
+    <div class="course-card reveal d1">
+      <div class="course-img">
+        <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=900&auto=format&fit=crop" alt="دوره سیاه‌قلم">
+        <span class="course-level">متوسط</span>
+      </div>
+      <div class="course-body">
+        <h3>سیاه‌قلم و طراحی</h3>
+        <p>تسلط بر خط، سایه و بافت با مداد؛ تمرین‌های عملی برای طراحی چهره و اشیا.</p>
+        <div class="course-meta">
+          <span class="price">۳ میلیون تومان</span>
+          <span class="duration">⏱ ۱۰ جلسه</span>
+        </div>
+        <button class="course-btn" data-course="سیاه‌قلم و طراحی">ثبت‌نام در دوره</button>
+      </div>
+    </div>
+    <div class="course-card reveal d2">
+      <div class="course-img">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop" alt="دوره طراحی چهره">
+        <span class="course-level">پیشرفته</span>
+      </div>
+      <div class="course-body">
+        <h3>طراحی چهره حرفه‌ای</h3>
+        <p>آناتومی چهره، تناسبات، نورپردازی و انتقال احساس؛ خلق پرتره‌های واقع‌گرایانه.</p>
+        <div class="course-meta">
+          <span class="price">۶ میلیون تومان</span>
+          <span class="duration">⏱ ۱۶ جلسه</span>
+        </div>
+        <button class="course-btn" data-course="طراحی چهره حرفه‌ای">ثبت‌نام در دوره</button>
+      </div>
+    </div>
+    <div class="course-card reveal d3">
+      <div class="course-img">
+        <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=900&auto=format&fit=crop" alt="دوره نقاشی دیجیتال">
+        <span class="course-level">همه سطوح</span>
+      </div>
+      <div class="course-body">
+        <h3>نقاشی دیجیتال</h3>
+        <p>با تبلت و نرم‌افزارهای حرفه‌ای، دنیای دیجیتال را به بوم خود تبدیل کنید.</p>
+        <div class="course-meta">
+          <span class="price">۵ میلیون تومان</span>
+          <span class="duration">⏱ ۱۴ جلسه</span>
+        </div>
+        <button class="course-btn" data-course="نقاشی دیجیتال">ثبت‌نام در دوره</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="gallery" id="gallery">
+  <div class="section-head reveal">
+    <div class="tag">مجموعه آثار</div>
+    <h2>گالری نقاشی</h2>
+    <p>هر اثر، پنجره‌ای به دنیایی متفاوت. مجموعه‌ای منتخب از نقاشی‌های استاد مهیار.</p>
+  </div>
+  <div class="filters reveal">
+    <button class="filter-btn active" data-filter="all">همه</button>
+    <button class="filter-btn" data-filter="oil">رنگ روغن</button>
+    <button class="filter-btn" data-filter="sketch">سیاه‌قلم</button>
+    <button class="filter-btn" data-filter="portrait">طراحی چهره</button>
+    <button class="filter-btn" data-filter="digital">دیجیتال</button>
+    <button class="filter-btn" data-filter="landscape">منظره</button>
+    <button class="filter-btn" data-filter="modern">مدرن</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="art-card" data-cat="oil" data-title="غروب طلایی" data-catname="رنگ روغن">
+      <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?q=80&w=900&auto=format&fit=crop" alt="غروب طلایی">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">رنگ روغن</div><h3>غروب طلایی</h3></div>
+    </div>
+    <div class="art-card" data-cat="oil" data-title="سکوت سرخ" data-catname="رنگ روغن">
+      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=900&auto=format&fit=crop" alt="سکوت سرخ">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">رنگ روغن</div><h3>سکوت سرخ</h3></div>
+    </div>
+    <div class="art-card" data-cat="sketch" data-title="خطوط روح" data-catname="سیاه‌قلم">
+      <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=900&auto=format&fit=crop" alt="خطوط روح">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">سیاه‌قلم</div><h3>خطوط روح</h3></div>
+    </div>
+    <div class="art-card" data-cat="sketch" data-title="دست‌های خالق" data-catname="سیاه‌قلم">
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=900&auto=format&fit=crop" alt="دست‌های خالق">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">سیاه‌قلم</div><h3>دست‌های خالق</h3></div>
+    </div>
+    <div class="art-card" data-cat="portrait" data-title="نگاه بی‌واژه" data-catname="طراحی چهره">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop" alt="نگاه بی‌واژه">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">طراحی چهره</div><h3>نگاه بی‌واژه</h3></div>
+    </div>
+    <div class="art-card" data-cat="portrait" data-title="چهره‌ی دوم" data-catname="طراحی چهره">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=900&auto=format&fit=crop" alt="چهره‌ی دوم">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">طراحی چهره</div><h3>چهره‌ی دوم</h3></div>
+    </div>
+    <div class="art-card" data-cat="digital" data-title="واقعیت موازی" data-catname="دیجیتال">
+      <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=900&auto=format&fit=crop" alt="واقعیت موازی">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">دیجیتال</div><h3>واقعیت موازی</h3></div>
+    </div>
+    <div class="art-card" data-cat="digital" data-title="شهر نئون" data-catname="دیجیتال">
+      <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=900&auto=format&fit=crop" alt="شهر نئون">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">دیجیتال</div><h3>شهر نئون</h3></div>
+    </div>
+    <div class="art-card" data-cat="landscape" data-title="مه بر کوهستان" data-catname="منظره">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=900&auto=format&fit=crop" alt="مه بر کوهستان">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">منظره</div><h3>مه بر کوهستان</h3></div>
+    </div>
+    <div class="art-card" data-cat="landscape" data-title="دریاچه آرام" data-catname="منظره">
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=900&auto=format&fit=crop" alt="دریاچه آرام">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">منظره</div><h3>دریاچه آرام</h3></div>
+    </div>
+    <div class="art-card" data-cat="modern" data-title="ترکیب شماره ۷" data-catname="مدرن">
+      <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=900&auto=format&fit=crop" alt="ترکیب شماره ۷">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">مدرن</div><h3>ترکیب شماره ۷</h3></div>
+    </div>
+    <div class="art-card" data-cat="modern" data-title="سکوت هندسی" data-catname="مدرن">
+      <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=900&auto=format&fit=crop" alt="سکوت هندسی">
+      <div class="overlay"><div class="zoom">+</div><div class="cat">مدرن</div><h3>سکوت هندسی</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Exhibitions ===== -->
+<section class="exhibitions" id="exhibitions">
+  <div class="section-head reveal">
+    <div class="tag">افتخارات</div>
+    <h2>نمایشگاه‌ها و رویدادها</h2>
+    <p>مسیر حرفه‌ای استاد مهیار در نمایشگاه‌های داخلی و بین‌المللی.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <span class="year">۱۴۰۳</span>
+      <h3>نمایشگاه انفرادی «سکوت رنگ‌ها»</h3>
+      <p>گالری هنر معاصر تهران — مجموعه‌ای از ۳۰ اثر رنگ روغن با موضوع طبیعت و انسان.</p>
+    </div>
+    <div class="tl-item reveal d1">
+      <span class="year">۱۴۰۲</span>
+      <h3>نمایشگاه گروهی «هنر خاورمیانه»</h3>
+      <p>دبی، امارات — حضور به عنوان یکی از هنرمندان منتخب منطقه.</p>
+    </div>
+    <div class="tl-item reveal d2">
+      <span class="year">۱۴۰۱</span>
+      <h3>برنده جایزه بهترین پرتره سال</h3>
+      <p>جشنواره ملی هنرهای تجسمی — برای اثر «نگاه بی‌واژه».</p>
+    </div>
+    <div class="tl-item reveal d3">
+      <span class="year">۱۴۰۰</span>
+      <h3>تأسیس آتلیه شخصی استاد مهیار</h3>
+      <p>آغاز دوره‌های آموزشی تخصصی برای هنرجویان مستعد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Testimonials — Dark Luxe Style ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-bg-glow"></div>
+  <div class="testi-pattern"></div>
+
+  <div class="section-head reveal">
+    <div class="tag">هنرجویان</div>
+    <h2>نظر هنرجویان من</h2>
+    <p>صدای کسانی که مسیر هنری‌شان را با استاد مهیار آغاز کردند.</p>
+  </div>
+
+  <div class="testi-masonry">
+
+    <!-- Featured : آژوان رسولی -->
+    <article class="testi-luxe featured reveal">
+      <div class="luxe-shine"></div>
+      <div class="luxe-crown">★</div>
+      <div class="luxe-head">
+        <div class="luxe-avatar">آ</div>
+        <div class="luxe-meta">
+          <span class="luxe-name">آژوان رسولی</span>
+          <span class="luxe-role">هنرجوی دوره رنگ روغن</span>
+        </div>
+      </div>
+      <p class="luxe-text">
+        تجربه یادگیری با استاد مهیار فراتر از یک کلاس بود؛ یک سفر به درون خودم.
+        حالا می‌توانم احساساتم را روی بوم بیاورم و هر ضربه قلم‌مو برایم معنایی تازه دارد.
+      </p>
+      <div class="luxe-foot">
+        <div class="luxe-stars">★★★★★</div>
+        <span class="luxe-tag">نفر اول دوره</span>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="testi-luxe reveal d1">
+      <div class="luxe-shine"></div>
+      <div class="luxe-head">
+        <div class="luxe-avatar">س</div>
+        <div class="luxe-meta">
+          <span class="luxe-name">سارا محمدی</span>
+          <span class="luxe-role">هنرجوی طراحی چهره</span>
+        </div>
+      </div>
+      <p class="luxe-text">
+        صبر، دقت و دانش استاد در آموزش طراحی چهره بی‌نظیر است.
+        اولین پرتره حرفه‌ای‌ام را مدیون ایشان هستم.
+      </p>
+      <div class="luxe-foot">
+        <div class="luxe-stars">★★★★★</div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="testi-luxe reveal d2">
+      <div class="luxe-shine"></div>
+      <div class="luxe-head">
+        <div class="luxe-avatar">ع</div>
+        <div class="luxe-meta">
+          <span class="luxe-name">علی رضایی</span>
+          <span class="luxe-role">هنرجوی نقاشی دیجیتال</span>
+        </div>
+      </div>
+      <p class="luxe-text">
+        فضای آتلیه، انرژی و روش تدریس استاد مهیار باعث شد عاشق نقاشی دیجیتال شوم.
+        بی‌نهایت سپاسگزارم.
+      </p>
+      <div class="luxe-foot">
+        <div class="luxe-stars">★★★★★</div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="testi-luxe reveal d3">
+      <div class="luxe-shine"></div>
+      <div class="luxe-head">
+        <div class="luxe-avatar">ن</div>
+        <div class="luxe-meta">
+          <span class="luxe-name">نگار کریمی</span>
+          <span class="luxe-role">هنرجوی سیاه‌قلم</span>
+        </div>
+      </div>
+      <p class="luxe-text">
+        کلاس‌های سیاه‌قلم استاد مهیار پایه‌های هنری‌ام را محکم کرد.
+        یاد گرفتم خط، تنها یک خط نیست؛ یک احساس است.
+      </p>
+      <div class="luxe-foot">
+        <div class="luxe-stars">★★★★★</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== Enroll ===== -->
+<section class="enroll" id="enroll">
+  <div class="section-head reveal">
+    <div class="tag">ثبت‌نام</div>
+    <h2>ثبت‌نام هنرجو</h2>
+    <p>فرم زیر را تکمیل کنید تا کارشناسان آتلیه استاد مهیار با شما تماس بگیرند.</p>
+  </div>
+  <div class="enroll-wrap reveal">
+    <form id="enrollForm">
+      <div class="enroll-grid">
+        <div class="form-group">
+          <label>نام و نام خانوادگی *</label>
+          <input type="text" name="name" required placeholder="مثلاً سارا محمدی">
+        </div>
+        <div class="form-group">
+          <label>شماره تماس *</label>
+          <input type="tel" name="phone" required placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label>ایمیل</label>
+          <input type="email" name="email" placeholder="example@email.com" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label>دوره موردنظر *</label>
+          <select name="course" id="courseSelect" required>
+            <option value="">— انتخاب دوره —</option>
+            <option>نقاشی رنگ روغن</option>
+            <option>سیاه‌قلم و طراحی</option>
+            <option>طراحی چهره حرفه‌ای</option>
+            <option>نقاشی دیجیتال</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>سطح تجربه *</label>
+          <select name="level" required>
+            <option value="">— انتخاب سطح —</option>
+            <option>مبتدی (بدون پیش‌زمینه)</option>
+            <option>متوسط</option>
+            <option>پیشرفته</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>روزهای ترجیحی کلاس</label>
+          <select name="days">
+            <option>— انتخاب کنید —</option>
+            <option>شنبه و دوشنبه</option>
+            <option>یکشنبه و سه‌شنبه</option>
+            <option>چهارشنبه و پنجشنبه</option>
+            <option>جمعه (فشرده)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>توضیحات (اختیاری)</label>
+          <textarea name="message" placeholder="اگر سؤال یا نکته خاصی دارید، اینجا بنویسید..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">ارسال درخواست ثبت‌نام ←</button>
+      <p class="enroll-note">✓ اطلاعات شما محرمانه است و فقط برای تماس آموزشی استفاده می‌شود.</p>
+    </form>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">✓</div>
+      <h3>درخواست شما ثبت شد!</h3>
+      <p>کارشناسان آتلیه استاد مهیار در اسرع وقت با شما تماس خواهند گرفت. 🎨</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-logo">مهیار<span>.</span></div>
+  <p class="desc">آتلیه و آموزشگاه هنری استاد مهیار؛ جایی که هنر، احساس و آموزش به هم می‌رسند.</p>
+  <div class="socials">
+    <a href="#" aria-label="اینستاگرام">◉</a>
+    <a href="#" aria-label="تلگرام">✈</a>
+    <a href="#" aria-label="پینترست">P</a>
+    <a href="#" aria-label="بهانس">B</a>
+  </div>
+  <div class="footer-bottom">© ۱۴۰۴ استاد مهیار | تمامی حقوق محفوظ است.</div>
+</footer>
+
+<!-- ===== Back to top ===== -->
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <div class="lightbox-inner">
+    <img src="" alt="" id="lbImg">
+    <div class="lightbox-caption">
+      <div class="cat" id="lbCat"></div>
+      <h3 id="lbTitle"></h3>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ===== Preloader ===== */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('done'), 900);
+  });
+
+  /* ===== Custom cursor ===== */
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let rx = mx, ry = my;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  });
+  (function animRing(){
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.art-card,.course-card,.filter-btn,.testi-luxe').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+
+  /* ===== Header scroll + progress ===== */
+  const header = document.getElementById('header');
+  const progressBar = document.getElementById('progressBar');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const st = window.scrollY;
+    header.classList.toggle('scrolled', st > 60);
+    toTop.classList.toggle('show', st > 500);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (st / h * 100) + '%';
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* ===== Mobile menu ===== */
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    nav.classList.toggle('open');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuToggle.classList.remove('active');
+    nav.classList.remove('open');
+  }));
+
+  /* ===== Reveal on scroll ===== */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ===== Counters ===== */
+  const counterIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      let n = 0;
+      const step = target / 60;
+      const tick = () => {
+        n += step;
+        if (n < target) { el.textContent = Math.ceil(n).toLocaleString('fa-IR'); requestAnimationFrame(tick); }
+        else el.textContent = '+' + target.toLocaleString('fa-IR');
+      };
+      tick();
+      counterIO.unobserve(el);
+    });
+  }, {threshold:0.6});
+  document.querySelectorAll('.counter').forEach(el => counterIO.observe(el));
+
+  /* ===== Typewriter ===== */
+  const phrases = [
+    'نقاشی رنگ روغن با نگاهی مدرن',
+    'طراحی چهره با روحی واقع‌گرا',
+    'آموزش هنر از مبتدی تا حرفه‌ای',
+    'خلق آثاری ماندگار با استاد مهیار'
+  ];
+  const typeEl = document.getElementById('typeText');
+  let pi = 0, ci = 0, deleting = false;
+  function typeLoop(){
+    const cur = phrases[pi];
+    typeEl.textContent = deleting ? cur.substring(0, ci--) : cur.substring(0, ci++);
+    if (!deleting && ci > cur.length) { deleting = true; return setTimeout(typeLoop, 1600); }
+    if (deleting && ci < 0) { deleting = false; pi = (pi + 1) % phrases.length; ci = 0; }
+    setTimeout(typeLoop, deleting ? 35 : 65);
+  }
+  typeLoop();
+
+  /* ===== Particles ===== */
+  const particlesBox = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.width = p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 12 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.opacity = Math.random() * 0.5 + 0.1;
+    particlesBox.appendChild(p);
+  }
+
+  /* ===== Parallax hero ===== */
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) heroBg.style.transform = `translateY(${y * 0.35}px) scale(1.05)`;
+  });
+
+  /* ===== Gallery filter ===== */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.art-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach((card, i) => {
+        const show = (f === 'all' || card.dataset.cat === f);
+        card.classList.toggle('hide', !show);
+        if (show) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = `cardIn .6s ${i * 0.05}s ease backwards`;
+        }
+      });
+    });
+  });
+
+  /* ===== Lightbox ===== */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCat = document.getElementById('lbCat');
+  const lbTitle = document.getElementById('lbTitle');
+  cards.forEach(c => c.addEventListener('click', () => {
+    const img = c.querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lbCat.textContent = c.dataset.catname || '';
+    lbTitle.textContent = c.dataset.title || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }));
+  function closeLb(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  /* ===== 3D tilt effect for testimonial cards ===== */
+  document.querySelectorAll('.testi-luxe').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -6;
+      const ry = ((x / r.width) - 0.5) * 6;
+      card.style.transform = `translateY(-8px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ===== Course button → scroll to enroll + preselect ===== */
+  document.querySelectorAll('.course-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const course = btn.dataset.course;
+      const sel = document.getElementById('courseSelect');
+      [...sel.options].forEach(o => { if (o.text === course) sel.value = o.value; });
+      document.getElementById('enroll').scrollIntoView({behavior:'smooth'});
+      setTimeout(() => { document.getElementById('enroll').querySelector('input').focus(); }, 700);
+    });
+  });
+
+  /* ===== Enroll form ===== */
+  const enrollForm = document.getElementById('enrollForm');
+  const formSuccess = document.getElementById('formSuccess');
+  enrollForm.addEventListener('submit', e => {
+    e.preventDefault();
+    enrollForm.style.display = 'none';
+    formSuccess.classList.add('show');
+    formSuccess.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  /* ===== Smooth anchor offset ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({top:y, behavior:'smooth'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
